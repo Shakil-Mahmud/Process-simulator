@@ -1,0 +1,43 @@
+name: EkiDash
+options:
+  bundleIdPrefix: com.ekidash
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  EkiDash:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: EkiDash
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: "EkiDash uses your location to measure the train's speed for the mini-game and to detect when you've arrived at your destination station."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "EkiDash uses your location to measure the train's speed for the mini-game and to detect when you've arrived at your destination station."
+        UIBackgroundModes:
+          - location
+    entitlements:
+      path: Generated/EkiDash.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.ekidash.app
+        com.apple.developer.icloud-services:
+          - CloudKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ekidash.app
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
